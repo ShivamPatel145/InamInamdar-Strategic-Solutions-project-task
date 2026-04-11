@@ -1,174 +1,123 @@
 import Link from "next/link";
-import { Scale, Phone, Mail, MapPin } from "lucide-react";
-
-const footerLinks = {
-  practiceAreas: [
-    { name: "Personal Injury", href: "/practice-areas#personal-injury" },
-    { name: "Family Law", href: "/practice-areas#family-law" },
-    { name: "Criminal Defense", href: "/practice-areas#criminal-defense" },
-    { name: "Business Law", href: "/practice-areas#business-law" },
-    { name: "Estate Planning", href: "/practice-areas#estate-planning" },
-    { name: "Immigration", href: "/practice-areas#immigration" },
-  ],
-  company: [
-    { name: "About Us", href: "/about" },
-    { name: "Our Attorneys", href: "/attorneys" },
-    { name: "Careers", href: "/careers" },
-    { name: "News & Insights", href: "/blog" },
-  ],
-  resources: [
-    { name: "Client Portal", href: "/portal" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Legal Resources", href: "/resources" },
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
-  ],
-};
+import { Scale, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground" role="contentinfo">
-      {/* Attorney Advertising Disclaimer - Prominent placement */}
-      <div className="border-b border-primary-foreground/20 bg-primary/90">
+    <footer className="bg-background text-foreground border-t border-border" role="contentinfo">
+      
+      {/* Disclaimer */}
+      <div className="border-b border-border/50 bg-secondary/30">
         <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
-          <p className="text-center text-xs text-primary-foreground/80">
-            <strong>ATTORNEY ADVERTISING</strong> | Prior results do not
-            guarantee a similar outcome. The information on this website is for
-            general information purposes only. Nothing on this site should be
-            taken as legal advice for any individual case or situation.
+          <p className="text-center text-[10px] tracking-widest uppercase text-muted-foreground">
+            <strong>ATTORNEY ADVERTISING</strong> <span className="px-2">|</span> Prior results do not guarantee a similar outcome.
           </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-5">
-          {/* Brand Column */}
-          <div className="lg:col-span-2">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          
+          {/* Brand & Newsletter Column (Spans 4) */}
+          <div className="lg:col-span-4">
             <Link
               href="/"
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 mb-6 group w-max"
               aria-label="LexOS++ Home"
             >
-              <Scale className="h-8 w-8" aria-hidden="true" />
-              <span className="text-xl font-bold tracking-tight">
-                LexOS<span className="opacity-80">++</span>
+              <Scale className="h-6 w-6 text-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
+              <span className="text-xl font-serif font-bold tracking-widest uppercase">
+                LexOS<span className="text-muted-foreground">++</span>
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-sm text-primary-foreground/80 leading-relaxed">
-              AI-powered legal practice management for modern law firms.
-              Streamline your practice with intelligent automation.
+            <p className="text-sm text-muted-foreground leading-relaxed font-light mb-8 max-w-sm">
+              We provide uncompromising, elite legal representation for the world's most sophisticated clients, leveraging cutting-edge intelligence and decades of precedent.
             </p>
-            <div className="mt-6 space-y-3">
-              <a
-                href="tel:+1-800-555-0199"
-                className="flex items-center gap-3 text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                <span>1-800-555-0199</span>
-              </a>
-              <a
-                href="mailto:contact@lexosplus.com"
-                className="flex items-center gap-3 text-sm text-primary-foreground/80 hover:text-primary-foreground transition-colors"
-              >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>contact@lexosplus.com</span>
-              </a>
-              <div className="flex items-start gap-3 text-sm text-primary-foreground/80">
-                <MapPin
-                  className="h-4 w-4 mt-0.5 flex-shrink-0"
-                  aria-hidden="true"
+
+            <div className="border border-border/60 p-5 rounded-lg bg-card">
+              <h4 className="text-xs font-semibold tracking-widest uppercase mb-2 text-foreground">Firm Briefing</h4>
+              <p className="text-xs text-muted-foreground mb-4">Strategic legal insights directly to your inbox.</p>
+              <form className="flex gap-2">
+                <input 
+                  type="email" 
+                  placeholder="name@company.com" 
+                  className="w-full bg-background border border-border px-3 py-2 text-sm focus:outline-none focus:border-primary rounded-md"
                 />
-                <address className="not-italic">
-                  100 Legal Way, Suite 500
-                  <br />
-                  New York, NY 10001
-                </address>
-              </div>
+                <button type="submit" className="bg-foreground text-background px-4 rounded-md hover:bg-primary transition-colors flex items-center justify-center">
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </form>
             </div>
           </div>
 
-          {/* Links Columns */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">
-              Practice Areas
-            </h3>
-            <ul className="mt-4 space-y-3" role="list">
-              {footerLinks.practiceAreas.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Spacer */}
+          <div className="hidden lg:block lg:col-span-1"></div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">
-              Company
-            </h3>
-            <ul className="mt-4 space-y-3" role="list">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Links Columns (Spans 7) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+              <h3 className="text-xs font-semibold tracking-widest uppercase text-foreground mb-5 border-b border-border pb-2">
+                Capabilities
+              </h3>
+              <ul className="space-y-3" role="list">
+                {["Corporate M&A", "Commercial Litigation", "Intellectual Property", "White Collar Criminal", "Appellate", "Arbitration"].map((name) => (
+                  <li key={name}>
+                    <Link href="/#practice-areas" className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider">
-              Resources
-            </h3>
-            <ul className="mt-4 space-y-3" role="list">
-              {footerLinks.resources.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h3 className="text-xs font-semibold tracking-widest uppercase text-foreground mb-5 border-b border-border pb-2">
+                The Firm
+              </h3>
+              <ul className="space-y-3" role="list">
+                {["Our Attorneys", "Global Offices", "Careers", "Pro Bono", "Diversity & Inclusion", "Client Portal"].map((name) => (
+                  <li key={name}>
+                    <Link href={name === "Client Portal" ? "/portal" : "/#"} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold tracking-widest uppercase text-foreground mb-5 border-b border-border pb-2">
+                Contact
+              </h3>
+              <div className="space-y-4">
+                <a href="tel:+1-800-555-0199" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Phone className="h-4 w-4" />
+                  <span className="font-light">1-800-555-0199</span>
+                </a>
+                <a href="mailto:contact@lexosplus.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Mail className="h-4 w-4" />
+                  <span className="font-light">contact@lexosplus.com</span>
+                </a>
+                <div className="flex items-start gap-3 text-sm text-muted-foreground pt-2">
+                  <MapPin className="h-4 w-4 mt-0.5 flex-shrink-0" />
+                  <address className="not-italic font-light leading-relaxed">
+                    100 Legal Way, Suite 500<br />
+                    New York, NY 10001
+                  </address>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 border-t border-primary-foreground/20 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-sm text-primary-foreground/70">
-              &copy; {new Date().getFullYear()} LexOS++. All rights reserved.
-            </p>
-            <div className="flex gap-6">
-              <Link
-                href="/privacy"
-                className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-              >
-                Privacy
-              </Link>
-              <Link
-                href="/terms"
-                className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-              >
-                Terms
-              </Link>
-              <Link
-                href="/accessibility"
-                className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-              >
-                Accessibility
-              </Link>
-            </div>
+        <div className="mt-16 border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-muted-foreground tracking-wide">
+            &copy; {new Date().getFullYear()} LexOS++ Inamdar Strategic Solutions. All rights reserved.
+          </p>
+          <div className="flex gap-4 sm:gap-6">
+            <Link href="/privacy" className="text-xs text-muted-foreground hover:text-foreground transition-colors tracking-wide">Privacy Policy</Link>
+            <Link href="/terms" className="text-xs text-muted-foreground hover:text-foreground transition-colors tracking-wide">Terms of Engagement</Link>
+            <Link href="/accessibility" className="text-xs text-muted-foreground hover:text-foreground transition-colors tracking-wide">Accessibility</Link>
           </div>
         </div>
       </div>

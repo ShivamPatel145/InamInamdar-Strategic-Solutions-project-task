@@ -1,5 +1,7 @@
 import { Header } from "@/components/marketing/header"
 import { Hero } from "@/components/marketing/hero"
+import { Insights } from "@/components/marketing/insights"
+import { AttorneysPreview } from "@/components/marketing/attorneys-preview"
 import { SuccessMetrics } from "@/components/marketing/success-metrics"
 import { PracticeAreasSummary } from "@/components/marketing/practice-areas-summary"
 import { Testimonials } from "@/components/marketing/testimonials"
@@ -15,6 +17,8 @@ export default function HomePage() {
         <Hero />
         <SuccessMetrics />
         <PracticeAreasSummary />
+        <AttorneysPreview />
+        <Insights />
         <Testimonials />
         <CTASection />
       </main>

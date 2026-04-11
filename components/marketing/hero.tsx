@@ -1,165 +1,97 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Shield, Award, CheckCircle } from "lucide-react";
-
-const trustBadges = [
-  { icon: Shield, text: "ABA Accredited" },
-  { icon: Award, text: "Super Lawyers 2024" },
-  { icon: CheckCircle, text: "A+ BBB Rating" },
-];
+import { motion } from "framer-motion";
+import { ChevronRight } from "lucide-react";
 
 export function Hero() {
   return (
-    <section
-      className="relative overflow-hidden bg-background"
-      aria-labelledby="hero-heading"
-    >
-      {/* Subtle background pattern */}
-      <div
-        className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px]"
-        aria-hidden="true"
-      />
+    <>
+      <section
+        className="relative bg-background pt-24 pb-16 lg:pt-36 lg:pb-24 overflow-hidden"
+        aria-labelledby="hero-heading"
+      >
+        {/* Subtle grid background */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808010_1px,transparent_1px),linear-gradient(to_bottom,#80808010_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-32">
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 items-center">
-          {/* Content */}
-          <div className="max-w-2xl">
-            {/* Announcement Badge */}
-            <Badge
-              variant="secondary"
-              className="mb-6 rounded-full px-4 py-1.5 text-sm font-medium"
-            >
-              <span
-                className="mr-2 inline-block h-2 w-2 rounded-full bg-green-500 animate-pulse"
-                aria-hidden="true"
-              />
-              AI-Powered Legal Solutions Now Available
-            </Badge>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mx-auto max-w-4xl"
+          >
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 mb-8 px-1 pb-2 border-b border-accent/60">
+              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-muted-foreground">
+                Premier Global Litigation
+              </span>
+            </div>
 
+            {/* Main Headline */}
             <h1
               id="hero-heading"
-              className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl"
+              className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight text-foreground leading-[1.05]"
             >
-              <span className="text-balance">Legal Excellence,</span>
-              <br />
-              <span className="text-primary">Powered by AI</span>
+              Excellence in{" "}
+              <br className="hidden sm:block" />
+              <span className="italic bg-gradient-to-r from-amber-700 via-yellow-500 to-amber-400 dark:from-amber-400 dark:via-yellow-300 dark:to-amber-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradient_8s_linear_infinite]">
+                Complex Defense.
+              </span>
             </h1>
 
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-xl">
-              Transform your legal practice with intelligent case management,
-              automated document generation, and seamless client intake. Trusted
-              by over 500 law firms nationwide.
+            {/* Sub-headline */}
+            <p className="mt-8 text-lg sm:text-xl text-muted-foreground leading-relaxed font-light mx-auto max-w-2xl">
+              We represent the world's most sophisticated clients in their most
+              critical legal, regulatory, and business disputes.
             </p>
-
-            {/* Trust Badges */}
-            <div
-              className="mt-8 flex flex-wrap gap-4"
-              aria-label="Trust badges and certifications"
-            >
-              {trustBadges.map((badge) => (
-                <div
-                  key={badge.text}
-                  className="flex items-center gap-2 rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground"
-                >
-                  <badge.icon
-                    className="h-4 w-4 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span>{badge.text}</span>
-                </div>
-              ))}
-            </div>
 
             {/* CTAs */}
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
                 size="lg"
                 asChild
-                className="min-h-[48px] bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/25"
+                className="h-13 w-full sm:w-auto px-10 text-sm tracking-widest uppercase font-semibold"
               >
-                <Link href="/consultation" className="flex items-center gap-2">
-                  Book a Free Consultation
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <Link href="/auth/login">Engage Our Firm</Link>
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                asChild
-                className="min-h-[48px]"
+              <Link
+                href="/#attorneys"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors group"
               >
-                <Link href="/practice-areas">Explore Practice Areas</Link>
-              </Button>
+                View Our Partners
+                <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
             </div>
+          </motion.div>
+        </div>
+      </section>
 
-            {/* Social Proof */}
-            <p className="mt-8 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">$2.5B+</span>{" "}
-              recovered for our clients
-              <span className="mx-2">|</span>
-              <span className="font-semibold text-foreground">98%</span> success
-              rate
-            </p>
-          </div>
-
-          {/* Visual Element - Case Results Card */}
-          <div className="relative lg:pl-8">
-            <div className="relative rounded-2xl bg-card p-8 shadow-2xl border border-border">
-              <div className="absolute -top-4 -right-4 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground shadow-lg">
-                Recent Victory
-              </div>
-
-              <h3 className="text-lg font-semibold text-card-foreground">
-                Featured Case Result
-              </h3>
-
-              <div className="mt-6 space-y-4">
-                <div className="flex items-baseline justify-between border-b border-border pb-4">
-                  <span className="text-sm text-muted-foreground">
-                    Settlement Amount
-                  </span>
-                  <span className="text-3xl font-bold text-primary">$4.2M</span>
-                </div>
-                <div className="flex items-baseline justify-between border-b border-border pb-4">
-                  <span className="text-sm text-muted-foreground">
-                    Case Type
-                  </span>
-                  <span className="text-sm font-medium text-card-foreground">
-                    Medical Malpractice
-                  </span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-sm text-muted-foreground">
-                    Resolution Time
-                  </span>
-                  <span className="text-sm font-medium text-card-foreground">
-                    14 Months
-                  </span>
-                </div>
-              </div>
-
-              <blockquote className="mt-6 border-l-4 border-primary pl-4 italic text-muted-foreground">
-                &ldquo;The team at LexOS++ fought tirelessly for our family.
-                Their expertise made all the difference.&rdquo;
-              </blockquote>
-              <p className="mt-2 text-sm font-medium text-card-foreground">
-                — The Martinez Family
-              </p>
-            </div>
-
-            {/* Decorative elements */}
-            <div
-              className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-primary/10 blur-2xl"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -top-8 right-8 h-32 w-32 rounded-full bg-accent/10 blur-3xl"
-              aria-hidden="true"
-            />
-          </div>
+      {/* Marquee Press Bar */}
+      <div className="border-y border-border/50 bg-secondary/30 py-7 overflow-hidden">
+        <p className="text-center text-[10px] font-semibold tracking-[0.25em] uppercase text-muted-foreground mb-6">
+          Recognized Authority For
+        </p>
+        <div className="flex overflow-hidden">
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ repeat: Infinity, ease: "linear", duration: 30 }}
+            className="flex items-center gap-20 sm:gap-32 w-max opacity-50 hover:opacity-70 transition-opacity duration-500"
+          >
+            {/* Items duplicated 3× for seamless loop */}
+            {[...Array(3)].map((_, i) => (
+              <span key={i} className="flex items-center gap-20 sm:gap-32 shrink-0">
+                <span className="font-serif text-xl font-bold tracking-tighter whitespace-nowrap">Wall Street Journal</span>
+                <span className="font-bold text-lg tracking-widest uppercase whitespace-nowrap">Forbes</span>
+                <span className="font-serif italic text-xl whitespace-nowrap">The Financial Times</span>
+                <span className="font-bold text-lg tracking-tighter whitespace-nowrap">GLOBAL LAW REVIEW</span>
+                <span className="font-serif text-xl font-medium whitespace-nowrap">The Economist</span>
+              </span>
+            ))}
+          </motion.div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

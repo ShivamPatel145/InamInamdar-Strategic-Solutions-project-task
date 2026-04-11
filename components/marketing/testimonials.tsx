@@ -1,5 +1,9 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Star } from "lucide-react"
+"use client";
+
+import { useRef } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Star } from "lucide-react";
+import { motion, useInView } from "framer-motion";
 
 const testimonials = [
   {
@@ -9,7 +13,7 @@ const testimonials = [
     rating: 5,
   },
   {
-    quote: "During the most difficult time in my life, they provided compassionate guidance and fought tirelessly for my family&apos;s best interests.",
+    quote: "During the most difficult time in my life, they provided compassionate guidance and fought tirelessly for my family's best interests.",
     author: "Michael R.",
     role: "Family Law Client",
     rating: 5,
@@ -20,14 +24,22 @@ const testimonials = [
     role: "Business Law Client",
     rating: 5,
   },
-]
+];
 
 export function Testimonials() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, margin: "-100px" });
+
   return (
-    <section className="bg-secondary/30 py-16 sm:py-24" aria-labelledby="testimonials-heading">
+    <section className="bg-secondary/20 py-24 border-b border-border/50" aria-labelledby="testimonials-heading">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mx-auto max-w-2xl text-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center mb-16"
+        >
           <h2 
             id="testimonials-heading" 
             className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
@@ -37,42 +49,45 @@ export function Testimonials() {
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
             Hear from clients who trusted us with their most important legal matters.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Testimonials Grid */}
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <motion.div 
+          ref={containerRef}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+          }}
+          className="grid gap-8 md:grid-cols-3"
+        >
           {testimonials.map((testimonial, index) => (
-            <Card 
-              key={index}
-              className="bg-card border-border"
-            >
-              <CardContent className="pt-6">
-                {/* Star Rating */}
-                <div className="flex gap-1 mb-4" aria-label={`${testimonial.rating} out of 5 stars`}>
-                  {Array.from({ length: testimonial.rating }).map((_, i) => (
-                    <Star 
-                      key={i} 
-                      className="h-5 w-5 fill-accent text-accent" 
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <blockquote className="text-card-foreground leading-relaxed">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </blockquote>
-
-                {/* Author */}
-                <div className="mt-6 border-t border-border pt-4">
-                  <p className="font-semibold text-card-foreground">{testimonial.author}</p>
-                  <p className="text-sm text-muted-foreground">{testimonial.role}</p>
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div key={index} variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 30 } }
+            }}>
+              <Card className="h-full bg-card border border-border/60 hover:shadow-md transition-shadow">
+                <CardContent className="pt-8 flex flex-col h-full">
+                  <div className="flex gap-1 mb-6" aria-label={`${testimonial.rating} out of 5 stars`}>
+                    {Array.from({ length: testimonial.rating }).map((_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-primary text-primary" aria-hidden="true" />
+                    ))}
+                  </div>
+                  <blockquote className="flex-grow">
+                    <p className="font-serif text-lg leading-relaxed text-card-foreground">
+                      "{testimonial.quote}"
+                    </p>
+                  </blockquote>
+                  <div className="mt-8 border-t border-border/50 pt-5">
+                    <p className="font-bold text-sm text-foreground">{testimonial.author}</p>
+                    <p className="text-xs font-medium text-muted-foreground mt-1">{testimonial.role}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
-  )
+  );
 }
