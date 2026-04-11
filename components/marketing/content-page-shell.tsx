@@ -17,8 +17,12 @@ export function ContentPageShell({
     <main className="min-h-screen bg-background">
       <section className="border-b border-border bg-primary/5">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">{title}</h1>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">{description}</p>
+          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg">
+            {description}
+          </p>
           <div className="mt-8">
             <Link
               href={ctaHref}

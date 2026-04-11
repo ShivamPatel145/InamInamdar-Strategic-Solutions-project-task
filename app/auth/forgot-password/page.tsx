@@ -4,7 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -23,9 +29,12 @@ export default function ForgotPasswordPage() {
     setIsLoading(true);
 
     const supabase = createClient();
-    const { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/auth/callback`,
-    });
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo: `${window.location.origin}/auth/callback`,
+      },
+    );
 
     if (resetError) {
       setError(resetError.message);
@@ -33,7 +42,9 @@ export default function ForgotPasswordPage() {
       return;
     }
 
-    setMessage("If this email exists, we sent a reset link. Please check your inbox.");
+    setMessage(
+      "If this email exists, we sent a reset link. Please check your inbox.",
+    );
     setIsLoading(false);
   }
 
@@ -45,8 +56,12 @@ export default function ForgotPasswordPage() {
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
               <Mail className="h-6 w-6 text-primary" />
             </div>
-            <CardTitle className="font-serif text-2xl">Forgot Password</CardTitle>
-            <CardDescription>Enter your email to receive a password reset link.</CardDescription>
+            <CardTitle className="font-serif text-2xl">
+              Forgot Password
+            </CardTitle>
+            <CardDescription>
+              Enter your email to receive a password reset link.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -57,7 +72,11 @@ export default function ForgotPasswordPage() {
                 </Alert>
               )}
 
-              {message && <Alert><AlertDescription>{message}</AlertDescription></Alert>}
+              {message && (
+                <Alert>
+                  <AlertDescription>{message}</AlertDescription>
+                </Alert>
+              )}
 
               <div className="space-y-2">
                 <Label htmlFor="email">Email address</Label>
@@ -85,7 +104,10 @@ export default function ForgotPasswordPage() {
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Remember your password?{" "}
-              <Link href="/auth/login" className="font-medium text-primary hover:underline">
+              <Link
+                href="/auth/login"
+                className="font-medium text-primary hover:underline"
+              >
                 Back to login
               </Link>
             </p>
