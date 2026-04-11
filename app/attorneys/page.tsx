@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Header } from "@/components/marketing/header"
 import { Footer } from "@/components/marketing/footer"
 import { CTASection } from "@/components/marketing/cta-section"
+import { PageHero } from "@/components/marketing/page-hero"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -19,7 +20,7 @@ const attorneys = [
     name: "Sarah Chen",
     title: "Managing Partner",
     practiceAreas: ["Personal Injury", "Medical Malpractice"],
-    image: "/attorneys/sarah-chen.jpg",
+    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&auto=format&fit=crop&q=80",
     bio: "Sarah Chen is a founding partner with over 20 years of experience in personal injury litigation. She has recovered over $200 million for her clients and is recognized as a Super Lawyer in her field.",
     education: [
       "J.D., Harvard Law School, magna cum laude",
@@ -36,7 +37,7 @@ const attorneys = [
     name: "Michael Rodriguez",
     title: "Senior Partner",
     practiceAreas: ["Criminal Defense", "White Collar Crimes"],
-    image: "/attorneys/michael-rodriguez.jpg",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&auto=format&fit=crop&q=80",
     bio: "A former federal prosecutor, Michael brings unique insight to criminal defense. His aggressive yet strategic approach has resulted in a 95% case dismissal or acquittal rate.",
     education: [
       "J.D., Georgetown University Law Center",
@@ -53,7 +54,7 @@ const attorneys = [
     name: "Jennifer Okonkwo",
     title: "Partner",
     practiceAreas: ["Family Law", "Mediation"],
-    image: "/attorneys/jennifer-okonkwo.jpg",
+    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&auto=format&fit=crop&q=80",
     bio: "Jennifer is a certified family law specialist and mediator who believes in finding solutions that protect families while minimizing conflict. She has helped over 1,000 families navigate difficult transitions.",
     education: [
       "J.D., NYU School of Law",
@@ -71,7 +72,7 @@ const attorneys = [
     name: "David Kim",
     title: "Partner",
     practiceAreas: ["Business Law", "Mergers & Acquisitions"],
-    image: "/attorneys/david-kim.jpg",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&auto=format&fit=crop&q=80",
     bio: "David advises corporations and startups on complex business transactions, from formation to exit. He has closed over $2 billion in M&A deals and represents clients across technology, healthcare, and finance sectors.",
     education: [
       "J.D./M.B.A., Stanford University",
@@ -88,7 +89,7 @@ const attorneys = [
     name: "Maria Santos",
     title: "Senior Associate",
     practiceAreas: ["Immigration", "Asylum"],
-    image: "/attorneys/maria-santos.jpg",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&auto=format&fit=crop&q=80",
     bio: "Maria is a passionate advocate for immigrants and their families. Fluent in Spanish and Portuguese, she has helped hundreds of families achieve their American dream with a 98% visa approval rate.",
     education: [
       "J.D., Columbia Law School",
@@ -105,7 +106,7 @@ const attorneys = [
     name: "Robert Thompson",
     title: "Of Counsel",
     practiceAreas: ["Estate Planning", "Trust Administration"],
-    image: "/attorneys/robert-thompson.jpg",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&auto=format&fit=crop&q=80",
     bio: "With 35 years of experience, Robert is one of the region&apos;s most respected estate planning attorneys. He has protected over $2 billion in family assets and created comprehensive plans for multi-generational wealth transfer.",
     education: [
       "LL.M., Taxation, NYU School of Law",
@@ -125,23 +126,12 @@ export default function AttorneysPage() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main id="main-content" className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-primary py-16 sm:py-24" aria-labelledby="attorneys-heading">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <h1 
-                id="attorneys-heading" 
-                className="font-serif text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl"
-              >
-                Our Attorneys
-              </h1>
-              <p className="mt-6 text-lg text-primary-foreground/80 leading-relaxed">
-                Meet the dedicated legal professionals who will fight for your rights. 
-                Our team combines decades of experience with a passionate commitment to our clients.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Our Leadership"
+          title="Meet Our Attorneys"
+          subtitle="Dedicated legal professionals combining decades of experience with a passionate commitment to delivering results for our clients."
+          breadcrumbs={[{ label: "Attorneys" }]}
+        />
 
         {/* Attorneys Grid */}
         <section className="py-16 sm:py-24" aria-label="Attorney profiles">
@@ -152,11 +142,14 @@ export default function AttorneysPage() {
                   key={attorney.id}
                   className="group overflow-hidden transition-all duration-300 hover:shadow-lg"
                 >
-                  {/* Attorney Image Placeholder */}
-                  <div className="aspect-[4/3] bg-secondary flex items-center justify-center">
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-primary/10 text-primary text-3xl font-bold">
-                      {attorney.name.split(' ').map(n => n[0]).join('')}
-                    </div>
+                  {/* Attorney Photo */}
+                  <div className="aspect-[4/3] bg-secondary overflow-hidden relative">
+                    <img
+                      src={attorney.image}
+                      alt={`Portrait of ${attorney.name}`}
+                      className="w-full h-full object-cover object-top filter grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mix-blend-overlay" />
                   </div>
 
                   <CardContent className="p-6">

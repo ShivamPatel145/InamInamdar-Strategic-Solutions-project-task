@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { blogPosts, categories, type BlogCategory } from "@/lib/blog-data";
 import { ArrowRight, Clock, User } from "lucide-react";
+import { PageHero } from "@/components/marketing/page-hero";
 
 export const metadata: Metadata = {
   title: "Legal Insights & News | LexOS++ Blog",
@@ -35,20 +36,12 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 lg:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-balance">
-              Legal Insights Hub
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/80 leading-relaxed">
-              Expert analysis, courtroom strategies, and industry trends from
-              our team of experienced attorneys.
-            </p>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Insights & Analysis"
+        title="Legal Insights Hub"
+        subtitle="Expert analysis, courtroom strategies, and industry trends from our team of experienced attorneys."
+        breadcrumbs={[{ label: "Insights" }]}
+      />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="lg:grid lg:grid-cols-3 lg:gap-12">

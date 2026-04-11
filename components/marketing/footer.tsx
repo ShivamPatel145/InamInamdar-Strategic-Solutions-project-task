@@ -59,9 +59,16 @@ export function Footer() {
                 Capabilities
               </h3>
               <ul className="space-y-3" role="list">
-                {["Corporate M&A", "Commercial Litigation", "Intellectual Property", "White Collar Criminal", "Appellate", "Arbitration"].map((name) => (
+                {[
+                  { name: "Corporate M&A", href: "/practice-areas" },
+                  { name: "Commercial Litigation", href: "/practice-areas" },
+                  { name: "Intellectual Property", href: "/practice-areas" },
+                  { name: "White Collar Criminal", href: "/practice-areas" },
+                  { name: "Appellate", href: "/practice-areas" },
+                  { name: "Arbitration", href: "/practice-areas" },
+                ].map(({ name, href }) => (
                   <li key={name}>
-                    <Link href="/#practice-areas" className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                    <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
                       {name}
                     </Link>
                   </li>
@@ -74,9 +81,16 @@ export function Footer() {
                 The Firm
               </h3>
               <ul className="space-y-3" role="list">
-                {["Our Attorneys", "Global Offices", "Careers", "Pro Bono", "Diversity & Inclusion", "Client Portal"].map((name) => (
+                {[
+                  { name: "Our Attorneys", href: "/attorneys" },
+                  { name: "About the Firm", href: "/about" },
+                  { name: "Careers", href: "/careers" },
+                  { name: "Insights & Blog", href: "/blog" },
+                  { name: "FAQ", href: "/faq" },
+                  { name: "Client Portal", href: "/portal" },
+                ].map(({ name, href }) => (
                   <li key={name}>
-                    <Link href={name === "Client Portal" ? "/portal" : "/#"} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                    <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
                       {name}
                     </Link>
                   </li>

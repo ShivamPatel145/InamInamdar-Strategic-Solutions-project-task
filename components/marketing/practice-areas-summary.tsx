@@ -37,7 +37,7 @@ export function PracticeAreasSummary() {
               Our multi-disciplinary teams ensure absolute tactical superiority.
             </p>
             <Link 
-              href="/#practice-areas" 
+              href="/practice-areas" 
               className="inline-flex items-center text-sm font-semibold tracking-widest uppercase text-foreground hover:text-primary transition-colors group"
             >
               View Full Spectrum

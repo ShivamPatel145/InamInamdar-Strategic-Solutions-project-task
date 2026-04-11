@@ -54,10 +54,10 @@ export function Hero() {
                 asChild
                 className="h-13 w-full sm:w-auto px-10 text-sm tracking-widest uppercase font-semibold"
               >
-                <Link href="/auth/login">Engage Our Firm</Link>
+                <Link href="/auth/sign-up">Engage Our Firm</Link>
               </Button>
               <Link
-                href="/#attorneys"
+                href="/attorneys"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-widest uppercase text-muted-foreground hover:text-foreground transition-colors group"
               >
                 View Our Partners

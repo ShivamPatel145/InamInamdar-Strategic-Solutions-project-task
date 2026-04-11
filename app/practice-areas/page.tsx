@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Header } from "@/components/marketing/header"
 import { Footer } from "@/components/marketing/footer"
 import { CTASection } from "@/components/marketing/cta-section"
+import { PageHero } from "@/components/marketing/page-hero"
 import { Button } from "@/components/ui/button"
 import {
   Accordion,
@@ -169,23 +170,12 @@ export default function PracticeAreasPage() {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main id="main-content" className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-primary py-16 sm:py-24" aria-labelledby="practice-areas-heading">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <h1 
-                id="practice-areas-heading" 
-                className="font-serif text-4xl font-bold tracking-tight text-primary-foreground sm:text-5xl"
-              >
-                Practice Areas
-              </h1>
-              <p className="mt-6 text-lg text-primary-foreground/80 leading-relaxed">
-                Comprehensive legal services tailored to your unique needs. 
-                Our experienced attorneys provide strategic counsel across a wide range of practice areas.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Core Capabilities"
+          title="Practice Areas"
+          subtitle="Comprehensive legal services tailored to your needs. Our multi-disciplinary teams bring strategic depth to the most complex matters worldwide."
+          breadcrumbs={[{ label: "Practice Areas" }]}
+        />
 
         {/* Practice Areas Detail */}
         <section className="py-16 sm:py-24" aria-label="Practice areas details">
@@ -217,7 +207,7 @@ export default function PracticeAreasPage() {
                       </p>
 
                       <Button asChild className="mt-8 min-h-[48px]">
-                        <Link href="/consultation" className="flex items-center gap-2">
+                        <Link href="/contact" className="flex items-center gap-2">
                           Schedule a Consultation
                           <ChevronRight className="h-4 w-4" aria-hidden="true" />
                         </Link>

@@ -37,7 +37,7 @@ export function Insights() {
               and expert commentary from our senior partners.
             </p>
             <Link 
-              href="/insights" 
+              href="/blog" 
               className="inline-flex items-center text-sm font-semibold tracking-widest uppercase text-primary hover:text-primary/80 transition-colors group"
             >
               Read All Insights
@@ -50,7 +50,7 @@ export function Insights() {
               {insights.map((item, index) => (
                 <Link
                   key={index}
-                  href="/insights"
+                  href="/blog"
                   className="group block py-8 border-b border-border/50 hover:bg-secondary/20 transition-colors px-4 -mx-4 sm:px-6 sm:-mx-6"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 mb-4">

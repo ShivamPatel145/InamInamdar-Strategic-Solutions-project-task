@@ -1,14 +1,13 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Script from "next/script";
-import { Header } from "@/components/marketing/header";
-import { Footer } from "@/components/marketing/footer";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { PageHero } from "@/components/marketing/page-hero";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, MessageSquare, FileQuestion } from "lucide-react";
@@ -185,7 +184,7 @@ export default function FAQPage() {
 
   return (
     <>
-      {/* JSON-LD Schema Markup */}
+      {/* JSON-LD Schema Markup for FAQ rich results */}
       <Script
         id="faq-schema"
         type="application/ld+json"
@@ -193,24 +192,13 @@ export default function FAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <Header />
-
       <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="bg-primary text-primary-foreground py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-balance">
-                Frequently Asked Questions
-              </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/80 leading-relaxed">
-                Get answers to common questions about our legal services, fees,
-                and processes. Cannot find what you are looking for? Contact us
-                directly.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Client Resources"
+          title="Frequently Asked Questions"
+          subtitle="Get answers to common questions about our legal services, fees, and processes."
+          breadcrumbs={[{ label: "FAQ" }]}
+        />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="lg:grid lg:grid-cols-4 lg:gap-12">
@@ -349,8 +337,6 @@ export default function FAQPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }

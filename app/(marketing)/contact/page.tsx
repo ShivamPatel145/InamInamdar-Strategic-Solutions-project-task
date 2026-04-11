@@ -3,8 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import Script from "next/script";
-import { Header } from "@/components/marketing/header";
-import { Footer } from "@/components/marketing/footer";
 import {
   Card,
   CardContent,
@@ -34,6 +32,7 @@ import {
   Car,
   Accessibility,
 } from "lucide-react";
+import { PageHero } from "@/components/marketing/page-hero";
 
 // Office locations data
 const offices = [
@@ -167,23 +166,13 @@ export default function ContactPage() {
         />
       ))}
 
-      <Header />
-
       <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="bg-primary text-primary-foreground py-16 lg:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <h1 className="font-serif text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl text-balance">
-                Contact Our Legal Team
-              </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/80 leading-relaxed">
-                Reach out to discuss your legal needs. Our experienced attorneys
-                are ready to help.
-              </p>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          eyebrow="Speak With Our Team"
+          title="Contact Our Legal Team"
+          subtitle="Reach out to discuss your legal matter. Our attorneys respond within 24 hours. All initial consultations are strictly confidential."
+          breadcrumbs={[{ label: "Contact" }]}
+        />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="lg:grid lg:grid-cols-2 lg:gap-16">
@@ -607,8 +596,6 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </>
   );
 }
