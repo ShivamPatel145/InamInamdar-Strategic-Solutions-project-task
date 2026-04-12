@@ -36,7 +36,7 @@ export function Hero() {
             >
               Excellence in{" "}
               <br className="hidden sm:block" />
-              <span className="italic bg-gradient-to-r from-amber-700 via-yellow-500 to-amber-400 dark:from-amber-400 dark:via-yellow-300 dark:to-amber-500 bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradient_8s_linear_infinite]">
+              <span className="italic bg-gradient-to-r from-amber-600 via-yellow-400 to-amber-600 dark:from-amber-400 dark:via-yellow-200 dark:to-amber-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradient_8s_linear_infinite]">
                 Complex Defense.
               </span>
             </h1>

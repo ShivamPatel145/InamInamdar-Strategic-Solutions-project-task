@@ -314,7 +314,7 @@ export default function SignUpPage() {
                   onCheckedChange={(checked) => setAgreedToTerms(checked as boolean)}
                   className="mt-0.5"
                 />
-                <Label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
+                <Label htmlFor="terms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer block">
                   I agree to the{" "}
                   <Link href="/terms" className="text-primary hover:underline">Terms of Service</Link>
                   {" "}and{" "}

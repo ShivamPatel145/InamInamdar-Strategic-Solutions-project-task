@@ -43,7 +43,7 @@ export default function BlogPage() {
         breadcrumbs={[{ label: "Insights" }]}
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 lg:pb-16 pt-8 lg:pt-10">
         <div className="lg:grid lg:grid-cols-3 lg:gap-12">
           {/* Main Content */}
           <div className="lg:col-span-2">
@@ -52,21 +52,21 @@ export default function BlogPage() {
               <h2 id="featured-heading" className="sr-only">
                 Featured Article
               </h2>
-              <Card className="overflow-hidden border-2">
-                <div className="aspect-video bg-muted relative">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 flex items-center justify-center">
-                    <span className="text-6xl font-serif font-bold text-primary/30">
-                      LexOS++
-                    </span>
-                  </div>
-                  <Badge
-                    className={`absolute top-4 left-4 ${categories[featuredPost.category].color}`}
-                  >
-                    {categories[featuredPost.category].name}
-                  </Badge>
+              <div className="group rounded-xl border-2 border-border bg-card overflow-hidden hover:shadow-lg transition-all duration-300">
+                {/* Image flush to top */}
+                <div className="aspect-video bg-muted relative overflow-hidden">
+                  <img src={featuredPost.image} alt={featuredPost.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 </div>
-                <CardHeader>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-2">
+                {/* Content */}
+                <div className="p-6">
+                  <div className="mb-4">
+                    <Badge
+                      className={`${categories[featuredPost.category].color}`}
+                    >
+                      {categories[featuredPost.category].name}
+                    </Badge>
+                  </div>
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                     <span className="flex items-center gap-1">
                       <User className="h-4 w-4" aria-hidden="true" />
                       {featuredPost.author.name}
@@ -76,47 +76,28 @@ export default function BlogPage() {
                       {featuredPost.readingTime}
                     </span>
                     <time dateTime={featuredPost.publishedAt}>
-                      {new Date(featuredPost.publishedAt).toLocaleDateString(
-                        "en-US",
-                        {
-                          month: "long",
-                          day: "numeric",
-                          year: "numeric",
-                        },
-                      )}
+                      {new Date(featuredPost.publishedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
                     </time>
                   </div>
-                  <CardTitle className="text-2xl lg:text-3xl font-serif">
-                    <Link
-                      href={`/blog/${featuredPost.slug}`}
-                      className="hover:text-primary transition-colors"
-                    >
+                  <h3 className="font-serif text-2xl lg:text-3xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+                    <Link href={`/blog/${featuredPost.slug}`}>
                       {featuredPost.title}
                     </Link>
-                  </CardTitle>
-                  <CardDescription className="text-base leading-relaxed">
-                    {featuredPost.excerpt}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {/* TL;DR for AI Overview optimization */}
-                  <div className="bg-muted/50 rounded-lg p-4 mb-4">
-                    <h3 className="text-sm font-semibold text-foreground mb-2">
-                      TL;DR
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {featuredPost.tldr}
-                    </p>
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed mb-6">{featuredPost.excerpt}</p>
+                  <div className="bg-muted/50 rounded-lg p-4 mb-6">
+                    <h4 className="text-sm font-semibold text-foreground mb-2">TL;DR</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{featuredPost.tldr}</p>
                   </div>
                   <Link
                     href={`/blog/${featuredPost.slug}`}
-                    className="inline-flex items-center gap-2 text-primary font-medium hover:underline min-h-[44px]"
+                    className="inline-flex items-center gap-2 text-primary font-semibold hover:underline min-h-[44px]"
                   >
                     Read Full Article
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             </section>
 
             {/* Recent Articles */}
@@ -129,60 +110,41 @@ export default function BlogPage() {
               </h2>
               <div className="space-y-6">
                 {recentPosts.map((post) => (
-                  <Card
+                  <div
                     key={post.id}
-                    className="flex flex-col sm:flex-row overflow-hidden"
+                    className="group flex flex-col sm:flex-row rounded-xl border border-border/50 bg-card overflow-hidden hover:shadow-md transition-all duration-300"
                   >
-                    <div className="sm:w-48 lg:w-56 flex-shrink-0 aspect-video sm:aspect-square bg-muted relative">
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-                        <span className="text-2xl font-serif font-bold text-primary/20">
-                          L++
+                    {/* Image flush to left on desktop, top on mobile */}
+                    <div className="sm:w-48 lg:w-56 flex-shrink-0 aspect-video sm:aspect-auto bg-muted relative overflow-hidden">
+                      <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                    </div>
+                    <div className="flex flex-col flex-1 p-5">
+                      <div className="mb-3">
+                        <Badge variant="secondary" className={`text-xs ${categories[post.category].color} bg-background/50`}>
+                          {categories[post.category].name}
+                        </Badge>
+                      </div>
+                      <div className="flex items-center gap-3 mb-3">
+                        <span className="text-xs text-muted-foreground">{post.readingTime}</span>
+                      </div>
+                      <h3 className="font-serif text-lg font-bold text-foreground mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                        <Link href={`/blog/${post.slug}`}>
+                          {post.title}
+                        </Link>
+                      </h3>
+                      <p className="text-sm text-muted-foreground line-clamp-2 mb-3 flex-1">
+                        {post.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs text-muted-foreground">
+                          {new Date(post.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
                         </span>
+                        <Link href={`/blog/${post.slug}`} className="text-sm text-primary font-semibold hover:underline">
+                          Read more
+                        </Link>
                       </div>
                     </div>
-                    <div className="flex flex-col flex-1">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center gap-3 mb-2">
-                          <Badge variant="secondary" className="text-xs">
-                            {categories[post.category].name}
-                          </Badge>
-                          <span className="text-xs text-muted-foreground">
-                            {post.readingTime}
-                          </span>
-                        </div>
-                        <CardTitle className="text-lg font-serif">
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            className="hover:text-primary transition-colors"
-                          >
-                            {post.title}
-                          </Link>
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="pt-0 flex-1">
-                        <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-muted-foreground">
-                            {new Date(post.publishedAt).toLocaleDateString(
-                              "en-US",
-                              {
-                                month: "short",
-                                day: "numeric",
-                              },
-                            )}
-                          </span>
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            className="text-sm text-primary font-medium hover:underline"
-                          >
-                            Read more
-                          </Link>
-                        </div>
-                      </CardContent>
-                    </div>
-                  </Card>
+                  </div>
                 ))}
               </div>
 

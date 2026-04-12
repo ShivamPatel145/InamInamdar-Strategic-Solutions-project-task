@@ -7,8 +7,11 @@ import {
   Output,
 } from 'ai'
 import { z } from 'zod'
-import { google } from '@ai-sdk/google'
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
 
+const google = createGoogleGenerativeAI({
+  apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY,
+})
 export const maxDuration = 30
 
 // Lead scoring tool

@@ -11,7 +11,7 @@ export interface BlogPost {
   title: string
   excerpt: string
   tldr: string // For AI Overview optimization
-  content: string
+  sections: { title: string; content: string }[]
   category: BlogCategory
   author: {
     name: string
@@ -29,27 +29,27 @@ export const categories: Record<BlogCategory, { name: string; description: strin
   "courtroom-strategy": {
     name: "Courtroom Strategy",
     description: "Expert insights on litigation tactics and trial preparation",
-    color: "bg-chart-1 text-primary-foreground"
+    color: "bg-accent/10 text-accent border border-accent/20"
   },
   "firm-news": {
     name: "Firm News",
     description: "Latest updates and announcements from LexOS++",
-    color: "bg-chart-2 text-accent-foreground"
+    color: "bg-primary/10 text-primary border border-primary/20"
   },
   "legal-insights": {
     name: "Legal Insights",
     description: "Deep dives into legal topics and regulatory changes",
-    color: "bg-chart-3 text-primary-foreground"
+    color: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20"
   },
   "client-success": {
     name: "Client Success",
     description: "Stories of how we helped our clients achieve justice",
-    color: "bg-chart-4 text-primary-foreground"
+    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
   },
   "industry-trends": {
     name: "Industry Trends",
     description: "Analysis of emerging trends in legal technology",
-    color: "bg-chart-5 text-primary-foreground"
+    color: "bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20"
   }
 }
 
@@ -60,16 +60,33 @@ export const blogPosts: BlogPost[] = [
     title: "How AI is Transforming Legal Discovery in 2026",
     excerpt: "Discover how artificial intelligence is revolutionizing the document review process and what it means for your case strategy.",
     tldr: "AI-powered discovery tools can reduce document review time by 80%, improve accuracy, and significantly cut litigation costs. Key technologies include machine learning classification, natural language processing, and predictive coding.",
-    content: "Full article content here...",
+    sections: [
+      {
+        title: "The Shift in Document Review",
+        content: "Historically, document review has been the most time-consuming and expensive phase of litigation. In complex corporate cases, millions of documents might require human review, creating bottlenecks and inflating client costs. The introduction of artificial intelligence has fundamentally altered this calculus. By leveraging predictive coding and continuous active learning (CAL), legal teams can now train AI models to identify responsive documents with unparalleled accuracy and speed."
+      },
+      {
+        title: "Enhanced Accuracy Through Machine Learning",
+        content: "Unlike traditional keyword searches, which often miss critical documents due to vocabulary mismatch or uncover too many false positives, modern Natural Language Processing (NLP) understands context. An AI system can analyze the semantic meaning behind a phrase. It doesn't just look for the word 'contract'; it recognizes an agreement based on the language patterns used. Studies have shown that technology-assisted review (TAR) can achieve up to 95% recall, far exceeding the average human review accuracy of ~65%."
+      },
+      {
+        title: "Cost Reduction for Clients",
+        content: "For clients, the most immediate benefit is financial. When you reduce the manual review burden from 100,000 documents to 10,000 documents by having AI cull the noise, you save thousands of billable hours. This allows law firms to adopt more competitive alternative fee arrangements and focus their attorneys' time on higher-level strategic analysis rather than needle-in-a-haystack reading."
+      },
+      {
+        title: "The Ethical Implications",
+        content: "However, this technological leap raises ethical considerations. Attorneys must maintain a basic competence in the technologies they employ. Model Rule 1.1 requires lawyers to keep abreast of changes in the law and its practice, including the benefits and risks associated with relevant technology. Ultimately, the attorney, not the algorithm, must defend the discovery process to the court, making technological transparency and validation essential."
+      }
+    ],
     category: "industry-trends",
     author: {
       name: "Sarah Mitchell",
       role: "Managing Partner",
-      image: "/attorneys/sarah-mitchell.jpg"
+      image: "/sarah_chen_portrait_1775993154529.png"
     },
     publishedAt: "2026-04-08",
     readingTime: "8 min read",
-    image: "/blog/ai-discovery.jpg",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800",
     tags: ["AI", "Legal Tech", "Discovery", "Litigation"],
     relatedPosts: ["effective-deposition-techniques", "building-winning-case"]
   },
@@ -84,11 +101,11 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Michael Chen",
       role: "Senior Trial Attorney",
-      image: "/attorneys/michael-chen.jpg"
+      image: "/michael_rodriguez_portrait_1775993169333.png"
     },
     publishedAt: "2026-04-05",
     readingTime: "12 min read",
-    image: "/blog/deposition-techniques.jpg",
+    image: "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&q=80&w=800",
     tags: ["Litigation", "Depositions", "Trial Prep", "Strategy"],
     relatedPosts: ["ai-transforming-legal-discovery", "jury-selection-psychology"]
   },
@@ -103,11 +120,11 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "James Rodriguez",
       role: "Personal Injury Partner",
-      image: "/attorneys/james-rodriguez.jpg"
+      image: "/robert_thompson_portrait_1775993382653.png"
     },
     publishedAt: "2026-04-01",
     readingTime: "15 min read",
-    image: "/blog/personal-injury-guide.jpg",
+    image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&q=80&w=800",
     tags: ["Personal Injury", "Case Strategy", "Client Guide"],
     relatedPosts: ["effective-deposition-techniques", "settlement-vs-trial"]
   },
@@ -122,11 +139,11 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Sarah Mitchell",
       role: "Managing Partner",
-      image: "/attorneys/sarah-mitchell.jpg"
+      image: "/sarah_chen_portrait_1775993154529.png"
     },
     publishedAt: "2026-03-28",
     readingTime: "4 min read",
-    image: "/blog/firm-expansion.jpg",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800",
     tags: ["Firm News", "Criminal Defense", "Team"],
     relatedPosts: ["criminal-defense-rights", "federal-investigation-guide"]
   },
@@ -141,11 +158,11 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "Dr. Amanda Foster",
       role: "Trial Consultant",
-      image: "/attorneys/amanda-foster.jpg"
+      image: "/jennifer_okonkwo_portrait_2_1775993244112.png"
     },
     publishedAt: "2026-03-25",
     readingTime: "10 min read",
-    image: "/blog/jury-selection.jpg",
+    image: "https://images.unsplash.com/photo-1593115057322-e94b77572f20?auto=format&fit=crop&q=80&w=800",
     tags: ["Jury Selection", "Trial Strategy", "Psychology", "Analytics"],
     relatedPosts: ["effective-deposition-techniques", "building-winning-case"]
   },
@@ -160,11 +177,11 @@ export const blogPosts: BlogPost[] = [
     author: {
       name: "James Rodriguez",
       role: "Personal Injury Partner",
-      image: "/attorneys/james-rodriguez.jpg"
+      image: "/robert_thompson_portrait_1775993382653.png"
     },
     publishedAt: "2026-03-20",
     readingTime: "6 min read",
-    image: "/blog/client-victory.jpg",
+    image: "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=800",
     tags: ["Medical Malpractice", "Client Success", "Settlement"],
     relatedPosts: ["building-winning-case", "expert-witness-selection"]
   }

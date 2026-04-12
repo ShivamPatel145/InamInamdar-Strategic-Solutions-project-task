@@ -339,7 +339,7 @@ export default function ContactPage() {
                         />
                         <Label
                           htmlFor="privacyConsent"
-                          className="text-sm text-muted-foreground cursor-pointer"
+                          className="text-sm text-muted-foreground cursor-pointer block"
                         >
                           I agree to the{" "}
                           <Link
@@ -557,41 +557,6 @@ export default function ContactPage() {
                 </CardContent>
               </Card>
 
-              {/* All Offices Summary */}
-              <div className="mt-8 space-y-4">
-                <h3 className="text-lg font-semibold">All Locations</h3>
-                {offices.map((office) => (
-                  <Card
-                    key={office.id}
-                    className={`cursor-pointer transition-colors ${
-                      selectedOffice.id === office.id
-                        ? "border-primary"
-                        : "hover:border-primary/50"
-                    }`}
-                    onClick={() => setSelectedOffice(office)}
-                  >
-                    <CardContent className="p-4 flex items-center justify-between">
-                      <div>
-                        <p className="font-semibold">
-                          {office.city}, {office.state}
-                          {office.isHeadquarters && (
-                            <span className="ml-2 text-xs text-muted-foreground">
-                              (Headquarters)
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {office.phone}
-                        </p>
-                      </div>
-                      <ArrowRight
-                        className="h-4 w-4 text-muted-foreground"
-                        aria-hidden="true"
-                      />
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
             </div>
           </div>
         </div>
