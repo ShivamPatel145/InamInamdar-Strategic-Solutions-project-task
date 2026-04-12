@@ -114,6 +114,16 @@ export async function sendMessageAction(caseId: string, content: string) {
   revalidatePath("/portal/messages");
 }
 
+export async function deleteMessageAction(messageId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if(!user) throw new Error("Not authenticated");
+  
+  const { error } = await supabase.from("messages").delete().eq("id", messageId).eq("sender_id", user.id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/portal/messages");
+}
+
 export async function promoteUserRole(userId: string, targetRole: 'admin' | 'lawyer' | 'junior_lawyer' | 'client') {
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ role: targetRole }).eq("id", userId);
