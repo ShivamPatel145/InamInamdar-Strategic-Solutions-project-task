@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
+import { calculateInvoiceTotal, sanitizeMoney } from "@/lib/invoice";
 
 export async function createCase(formData: FormData) {
   const supabase = await createClient();
@@ -200,6 +201,83 @@ export async function createInvoice(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/portal/billing");
   return data.id;
+}
+
+type InvoiceStatus = 'draft' | 'sent' | 'paid' | 'overdue' | 'cancelled'
+
+export async function updateInvoiceAction(input: {
+  id: string
+  status: InvoiceStatus
+  due_date: string | null
+  notes: string | null
+  subtotal: number
+  tax_amount: number
+}) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) throw new Error('Not authenticated')
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile || (profile.role !== 'admin' && profile.role !== 'lawyer')) {
+    throw new Error('Unauthorized')
+  }
+
+  const subtotal = Number.isFinite(input.subtotal) ? input.subtotal : 0
+  const tax_amount = Number.isFinite(input.tax_amount) ? input.tax_amount : 0
+  const total_amount = calculateInvoiceTotal(subtotal, tax_amount)
+
+  const { error } = await supabase
+    .from('invoices')
+    .update({
+      status: input.status,
+      due_date: input.due_date || null,
+      notes: input.notes || null,
+      subtotal: sanitizeMoney(subtotal),
+      tax_amount: sanitizeMoney(tax_amount),
+      total_amount,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', input.id)
+
+  if (error) throw new Error(error.message)
+
+  revalidatePath('/portal/billing')
+}
+
+export async function deleteInvoiceAction(invoiceId: string) {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) throw new Error('Not authenticated')
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile || (profile.role !== 'admin' && profile.role !== 'lawyer')) {
+    throw new Error('Unauthorized')
+  }
+
+  const { error } = await supabase
+    .from('invoices')
+    .delete()
+    .eq('id', invoiceId)
+
+  if (error) throw new Error(error.message)
+
+  revalidatePath('/portal/billing')
 }
 
 export async function updateProfile(formData: FormData) {
