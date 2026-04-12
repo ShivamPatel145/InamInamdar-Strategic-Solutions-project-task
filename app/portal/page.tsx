@@ -4,7 +4,7 @@ import { getDashboardStats, getLawyerWorkload, getClientStatus, getProfiles } fr
 import { AdminDashboard } from "@/components/portal/admin-dashboard";
 import { LawyerDashboard } from "@/components/portal/lawyer-dashboard";
 import { ClientDashboard } from "@/components/portal/client-dashboard";
-import { AiDisclaimer } from "@/components/ai/ai-disclaimer";
+
 
 export default async function PortalPage() {
   const role = await getUserRole();
@@ -44,7 +44,6 @@ export default async function PortalPage() {
       {(activeRole === "lawyer" || activeRole === "junior_lawyer") && <LawyerDashboard stats={lawyerStats!} />}
       {activeRole === "client" && <ClientDashboard stats={clientStats!} />}
 
-      <AiDisclaimer variant="minimal" className="mt-12 bg-secondary/20 p-4 rounded-md" />
     </div>
   );
 }
