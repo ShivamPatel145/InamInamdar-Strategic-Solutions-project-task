@@ -1,4 +1,5 @@
 import { streamText, convertToModelMessages, UIMessage } from "ai"
+import { google } from "@ai-sdk/google"
 
 const DOCUMENT_TEMPLATES = {
   demand_letter: {
@@ -92,7 +93,7 @@ export async function POST(request: Request) {
     const template = DOCUMENT_TEMPLATES[documentType] || DOCUMENT_TEMPLATES.demand_letter
     
     const result = streamText({
-      model: "openai/gpt-4o",
+      model: google("gemini-2.5-flash"),
       system: `${template.systemPrompt}
 
 Additional instructions:

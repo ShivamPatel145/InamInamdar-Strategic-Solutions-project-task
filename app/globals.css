@@ -104,4 +104,10 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /* WCAG 2.2 AA Focus Indicators */
+  :focus-visible {
+    outline: 2px solid var(--ring) !important;
+    outline-offset: 2px !important;
+  }
 }

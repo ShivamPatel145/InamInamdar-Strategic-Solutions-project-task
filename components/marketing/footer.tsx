@@ -49,11 +49,8 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Spacer */}
-          <div className="hidden lg:block lg:col-span-1"></div>
-
-          {/* Links Columns (Spans 7) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          {/* Links Columns (Spans 8) */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div>
               <h3 className="text-xs font-semibold tracking-widest uppercase text-foreground mb-5 border-b border-border pb-2">
                 Capabilities
@@ -68,7 +65,7 @@ export function Footer() {
                   { name: "Arbitration", href: "/practice-areas" },
                 ].map(({ name, href }) => (
                   <li key={name}>
-                    <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                     <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
                       {name}
                     </Link>
                   </li>
@@ -83,11 +80,32 @@ export function Footer() {
               <ul className="space-y-3" role="list">
                 {[
                   { name: "Our Attorneys", href: "/attorneys" },
-                  { name: "About the Firm", href: "/about" },
-                  { name: "Careers", href: "/careers" },
                   { name: "Insights & Blog", href: "/blog" },
                   { name: "FAQ", href: "/faq" },
+                  { name: "Free Evaluation", href: "/free-case-evaluation" },
+                  { name: "Consultation Form", href: "/consultation-booking" },
                   { name: "Client Portal", href: "/portal" },
+                ].map(({ name, href }) => (
+                  <li key={name}>
+                    <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold tracking-widest uppercase text-foreground mb-5 border-b border-border pb-2">
+                Resources
+              </h3>
+              <ul className="space-y-3" role="list">
+                {[
+                  { name: "After an Accident", href: "/what-to-do-after-accident" },
+                  { name: "The Legal Process", href: "/how-legal-process-works" },
+                  { name: "Case Timeline Guide", href: "/case-timeline-guide" },
+                  { name: "Document Vault Help", href: "/faq" },
+                  { name: "Billing Options", href: "/contact" },
                 ].map(({ name, href }) => (
                   <li key={name}>
                     <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors font-light">

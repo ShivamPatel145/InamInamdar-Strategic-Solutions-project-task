@@ -7,6 +7,7 @@ import {
   Output,
 } from 'ai'
 import { z } from 'zod'
+import { google } from '@ai-sdk/google'
 
 export const maxDuration = 30
 
@@ -113,7 +114,7 @@ export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json()
 
   const result = streamText({
-    model: 'openai/gpt-5-mini',
+    model: google('gemini-2.5-flash'),
     system: systemPrompt,
     messages: await convertToModelMessages(messages),
     tools: {

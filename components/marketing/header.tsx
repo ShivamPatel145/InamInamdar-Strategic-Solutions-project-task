@@ -88,8 +88,8 @@ export function Header() {
           >
             <Link href="/auth/login">Sign In</Link>
           </Button>
-          <Button size="sm" asChild className="text-sm font-semibold px-5 min-h-[36px]">
-            <Link href="/auth/sign-up">Get Started</Link>
+          <Button size="sm" asChild className="text-sm font-semibold px-5 min-h-[36px] bg-primary text-primary-foreground hover:bg-primary/90">
+            <Link href="/free-case-evaluation">Free Evaluation</Link>
           </Button>
         </div>
 
@@ -176,9 +176,9 @@ export function Header() {
                       Sign In
                     </Link>
                   </Button>
-                  <Button asChild className="w-full min-h-[44px]">
-                    <Link href="/auth/sign-up" onClick={() => setIsOpen(false)}>
-                      Get Started
+                  <Button asChild className="w-full min-h-[44px] bg-primary text-primary-foreground">
+                    <Link href="/free-case-evaluation" onClick={() => setIsOpen(false)}>
+                      Free Evaluation
                     </Link>
                   </Button>
                 </div>

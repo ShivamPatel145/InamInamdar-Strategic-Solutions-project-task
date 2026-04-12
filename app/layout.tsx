@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   title: "LexOS++ | AI-Powered Legal Practice Management",
   description:
     "Transform your legal practice with AI-powered case management, document automation, and client intake solutions. Trusted by leading law firms nationwide.",
-  generator: "v0.app",
   keywords: [
     "legal practice management",
     "AI legal software",

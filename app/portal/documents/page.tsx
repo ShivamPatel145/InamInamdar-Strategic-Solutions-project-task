@@ -1,337 +1,106 @@
-"use client"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { FileLock2, UploadCloud, Download, Eye, FileSignature, ShieldCheck, Clock, AlertCircle } from "lucide-react";
+import { DocumentUpload } from "@/components/portal/document-upload";
+import { getDocuments } from "@/lib/data";
+import type { Document } from "@/lib/data";
 
-import { useState } from "react"
-import Link from "next/link"
-import { useChat } from "@ai-sdk/react"
-import { DefaultChatTransport } from "ai"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { 
-  ArrowLeft, 
-  FileText, 
-  Send, 
-  Copy, 
-  Download,
-  RefreshCw,
-  Sparkles,
-  FileSignature,
-  ScrollText,
-  Scale,
-  Handshake,
-  ClipboardList
-} from "lucide-react"
-
-const DOCUMENT_TYPES = [
-  {
-    id: "demand_letter",
-    name: "Demand Letter",
-    description: "Professional demand letter for settlements",
-    icon: FileSignature,
-    placeholder: "Describe the case: Client name, incident details, injuries/damages, amount sought, and any relevant dates..."
-  },
-  {
-    id: "client_intake",
-    name: "Client Intake Form",
-    description: "Comprehensive intake questionnaire",
-    icon: ClipboardList,
-    placeholder: "Specify the practice area and any specific questions you need included..."
-  },
-  {
-    id: "retainer_agreement",
-    name: "Retainer Agreement",
-    description: "Attorney-client retainer contract",
-    icon: ScrollText,
-    placeholder: "Provide: Practice area, fee structure (hourly/contingency/flat), retainer amount, scope of work..."
-  },
-  {
-    id: "motion_template",
-    name: "Motion Template",
-    description: "Court motion with proper formatting",
-    icon: Scale,
-    placeholder: "Describe: Court name, case number, parties, type of motion, key arguments..."
-  },
-  {
-    id: "settlement_agreement",
-    name: "Settlement Agreement",
-    description: "Comprehensive settlement terms",
-    icon: Handshake,
-    placeholder: "Provide: Parties involved, settlement amount, payment terms, key provisions needed..."
-  }
-]
-
-function getUIMessageText(parts: Array<{ type: string; text?: string }>): string {
-  if (!parts || !Array.isArray(parts)) return ""
-  return parts
-    .filter((p): p is { type: "text"; text: string } => p.type === "text" && typeof p.text === "string")
-    .map((p) => p.text)
-    .join("")
+function formatBytes(bytes: number | null) {
+  if (!bytes) return "—";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export default function DocumentGeneratorPage() {
-  const [documentType, setDocumentType] = useState<string>("demand_letter")
-  const [userInput, setUserInput] = useState("")
-  
-  const { messages, sendMessage, status, setMessages } = useChat({
-    transport: new DefaultChatTransport({ 
-      api: "/api/ai/document-generator",
-      body: { documentType }
-    }),
-  })
-  
-  const selectedType = DOCUMENT_TYPES.find(t => t.id === documentType)
-  const isGenerating = status === "streaming" || status === "submitted"
-  
-  const handleGenerate = () => {
-    if (!userInput.trim() || isGenerating) return
-    sendMessage({ text: userInput })
-  }
-  
-  const handleReset = () => {
-    setMessages([])
-    setUserInput("")
-  }
-  
-  const handleCopy = async () => {
-    const lastAssistant = messages.filter(m => m.role === "assistant").pop()
-    if (lastAssistant?.parts) {
-      const text = getUIMessageText(lastAssistant.parts)
-      await navigator.clipboard.writeText(text)
-    }
-  }
-  
-  const handleDownload = () => {
-    const lastAssistant = messages.filter(m => m.role === "assistant").pop()
-    if (lastAssistant?.parts) {
-      const text = getUIMessageText(lastAssistant.parts)
-      const blob = new Blob([text], { type: "text/markdown" })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = url
-      a.download = `${documentType}-${new Date().toISOString().split("T")[0]}.md`
-      a.click()
-      URL.revokeObjectURL(url)
-    }
-  }
-  
-  const lastAssistantMessage = messages.filter(m => m.role === "assistant").pop()
-  const generatedContent = lastAssistantMessage?.parts 
-    ? getUIMessageText(lastAssistantMessage.parts)
-    : ""
+export default async function DocumentVaultPage() {
+  const documents = await getDocuments();
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" asChild>
-              <Link href="/portal" className="flex items-center gap-2">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Portal
-              </Link>
-            </Button>
-            <div>
-              <h1 className="flex items-center gap-2 text-2xl font-bold text-foreground">
-                <Sparkles className="h-6 w-6 text-accent" />
-                AI Document Generator
-              </h1>
-              <p className="text-sm text-muted-foreground">Generate legal documents with AI assistance</p>
-            </div>
-          </div>
+    <div className="space-y-6 animate-in fade-in duration-500">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Secure Document Vault</h2>
+          <p className="text-muted-foreground">Encrypted file management with E-Sign capabilities and version control.</p>
         </div>
-      </header>
+        <DocumentUpload />
+      </div>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-3">
-          {/* Left Column - Document Type Selection & Input */}
-          <div className="space-y-6 lg:col-span-1">
-            {/* Document Type Selection */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Document Type</CardTitle>
-                <CardDescription>Select the type of document to generate</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Select value={documentType} onValueChange={(value) => {
-                  setDocumentType(value)
-                  handleReset()
-                }}>
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {DOCUMENT_TYPES.map((type) => (
-                      <SelectItem key={type.id} value={type.id}>
-                        <span className="flex items-center gap-2">
-                          <type.icon className="h-4 w-4" />
-                          {type.name}
-                        </span>
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                
-                {selectedType && (
-                  <p className="text-sm text-muted-foreground">{selectedType.description}</p>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Document Type Cards */}
-            <div className="grid gap-3">
-              {DOCUMENT_TYPES.map((type) => {
-                const Icon = type.icon
-                const isSelected = documentType === type.id
-                return (
-                  <button
-                    key={type.id}
-                    onClick={() => {
-                      setDocumentType(type.id)
-                      handleReset()
-                    }}
-                    className={`flex items-start gap-3 rounded-lg border p-4 text-left transition-colors ${
-                      isSelected 
-                        ? "border-primary bg-primary/5" 
-                        : "border-border hover:border-primary/50 hover:bg-muted/50"
-                    }`}
-                  >
-                    <div className={`rounded-lg p-2 ${isSelected ? "bg-primary text-primary-foreground" : "bg-muted"}`}>
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-medium">{type.name}</h3>
-                      <p className="text-sm text-muted-foreground">{type.description}</p>
-                    </div>
-                  </button>
-                )
-              })}
+      <div className="grid gap-6 md:grid-cols-3">
+        {/* E-Sign Pending Panel */}
+        <Card className="md:col-span-1 border-amber-500/20 bg-amber-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-amber-600">
+              <FileSignature className="h-5 w-5" /> Requires Signature
+            </CardTitle>
+            <CardDescription>Documents awaiting your e-signature.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="p-3 bg-background rounded-lg border border-border shadow-sm">
+              <p className="text-sm font-bold">Retainer Agreement Update</p>
+              <p className="text-xs text-muted-foreground mb-3">Due: Oct 15, 2026</p>
+              <Button size="sm" className="w-full bg-amber-600 hover:bg-amber-700 text-white">
+                Review & Sign
+              </Button>
             </div>
-          </div>
+          </CardContent>
+        </Card>
 
-          {/* Right Column - Input & Generated Document */}
-          <div className="space-y-6 lg:col-span-2">
-            {/* Input Section */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Case Details</CardTitle>
-                <CardDescription>
-                  Provide the information needed to generate your {selectedType?.name.toLowerCase()}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="case-details">Details</Label>
-                  <Textarea
-                    id="case-details"
-                    value={userInput}
-                    onChange={(e) => setUserInput(e.target.value)}
-                    placeholder={selectedType?.placeholder}
-                    rows={6}
-                    className="resize-none"
-                  />
+        {/* Live Document Vault */}
+        <Card className="md:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <FileLock2 className="h-5 w-5 text-primary" /> Vault Files
+              <Badge variant="outline" className="ml-2 text-xs">{documents.length} files</Badge>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {documents.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-12 text-center border-2 border-dashed border-border/60 rounded-xl">
+                <AlertCircle className="h-8 w-8 text-muted-foreground mb-3 opacity-40" />
+                <p className="text-sm font-medium text-muted-foreground">No documents uploaded yet.</p>
+                <p className="text-xs text-muted-foreground mt-1">Your secure files will appear here.</p>
+              </div>
+            ) : (
+              <div className="rounded-md border">
+                <div className="grid grid-cols-12 gap-2 p-3 bg-secondary/40 border-b border-border text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                  <div className="col-span-5">Filename</div>
+                  <div className="col-span-2 text-center">Version</div>
+                  <div className="col-span-2">Size</div>
+                  <div className="col-span-3 text-right">Actions</div>
                 </div>
-                
-                <div className="flex gap-3">
-                  <Button 
-                    onClick={handleGenerate} 
-                    disabled={!userInput.trim() || isGenerating}
-                    className="flex-1"
-                  >
-                    {isGenerating ? (
-                      <>
-                        <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                        Generating...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="mr-2 h-4 w-4" />
-                        Generate Document
-                      </>
-                    )}
-                  </Button>
-                  
-                  {messages.length > 0 && (
-                    <Button variant="outline" onClick={handleReset}>
-                      <RefreshCw className="mr-2 h-4 w-4" />
-                      Reset
-                    </Button>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Generated Document */}
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-lg">Generated Document</CardTitle>
-                    <CardDescription>
-                      {generatedContent 
-                        ? "Review and customize your generated document"
-                        : "Your document will appear here"
-                      }
-                    </CardDescription>
-                  </div>
-                  
-                  {generatedContent && (
-                    <div className="flex gap-2">
-                      <Button variant="outline" size="sm" onClick={handleCopy}>
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copy
-                      </Button>
-                      <Button variant="outline" size="sm" onClick={handleDownload}>
-                        <Download className="mr-2 h-4 w-4" />
-                        Download
-                      </Button>
+                <div className="divide-y divide-border">
+                  {documents.map((doc: Document) => (
+                    <div key={doc.id} className="grid grid-cols-12 gap-2 p-3 items-center hover:bg-secondary/10 transition-colors">
+                      <div className="col-span-5 flex items-center gap-2">
+                        {doc.is_private
+                          ? <Clock className="h-4 w-4 text-muted-foreground shrink-0" />
+                          : <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" />
+                        }
+                        <span className="text-sm font-medium truncate" title={doc.name}>{doc.name}</span>
+                      </div>
+                      <div className="col-span-2 text-center">
+                        <Badge variant="outline" className="text-[10px]">v{doc.version}</Badge>
+                      </div>
+                      <div className="col-span-2 text-xs text-muted-foreground">
+                        {formatBytes(doc.file_size)}
+                      </div>
+                      <div className="col-span-3 flex justify-end gap-1">
+                        <Button size="icon" variant="ghost" className="h-7 w-7" title="Preview">
+                          <Eye className="h-3 w-3" />
+                        </Button>
+                        <Button size="icon" variant="ghost" className="h-7 w-7" title="Download">
+                          <Download className="h-3 w-3" />
+                        </Button>
+                      </div>
                     </div>
-                  )}
+                  ))}
                 </div>
-              </CardHeader>
-              <CardContent>
-                {generatedContent ? (
-                  <div className="prose prose-sm dark:prose-invert max-w-none rounded-lg border border-border bg-muted/30 p-6">
-                    <div className="whitespace-pre-wrap font-mono text-sm">
-                      {generatedContent}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-border py-12 text-center">
-                    <FileText className="mb-4 h-12 w-12 text-muted-foreground" />
-                    <h3 className="mb-2 text-lg font-medium">No document generated yet</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Select a document type and provide case details to generate
-                    </p>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Tips Card */}
-            <Card className="bg-muted/30">
-              <CardContent className="p-4">
-                <h4 className="mb-2 font-medium">Tips for better documents:</h4>
-                <ul className="list-inside list-disc space-y-1 text-sm text-muted-foreground">
-                  <li>Include all relevant dates and deadlines</li>
-                  <li>Provide specific amounts and figures when applicable</li>
-                  <li>Mention any special circumstances or considerations</li>
-                  <li>Always review and customize the generated document before use</li>
-                  <li>Consult with a licensed attorney for final approval</li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </main>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </div>
-  )
+  );
 }

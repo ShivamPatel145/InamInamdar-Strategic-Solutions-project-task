@@ -39,8 +39,8 @@ export function CTASection() {
               asChild 
               className="h-14 px-8 text-sm font-semibold tracking-widest uppercase"
             >
-              <Link href="/auth/login" className="flex items-center gap-2">
-                Engage Our Firm
+              <Link href="/free-case-evaluation" className="flex items-center gap-2">
+                Start Free Evaluation
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
